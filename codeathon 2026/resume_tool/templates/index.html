@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Evaluator AI</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo">Recruit<span class="highlight">Tech</span></div>
+            <p class="subtitle">AI-Powered Resume Analysis Tool</p>
+        </header>
+
+        <main>
+            <section class="input-section glass-panel">
+                <div class="form-group">
+                    <label for="role-select">Select Job Role</label>
+                    <select id="role-select">
+                        <option value="" disabled selected>Loading roles...</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="resume-text">Resume Content</label>
+                    <div class="file-upload-container">
+                        <label for="pdf-upload" class="file-upload-label">
+                            <span class="upload-icon">📂</span> Upload PDF
+                        </label>
+                        <input type="file" id="pdf-upload" accept=".pdf" hidden>
+                        <span id="file-name" class="file-name">No file selected</span>
+                    </div>
+                    <div class="divider">OR</div>
+                    <textarea id="resume-text" placeholder="Paste the content of your resume here..."></textarea>
+                </div>
+
+                <button id="analyze-btn" class="primary-btn">Analyze Resume</button>
+            </section>
+
+            <section class="result-section glass-panel" id="result-section">
+                <div class="placeholder-content">
+                    <div class="icon">📄</div>
+                    <h3>Ready to Analyze</h3>
+                    <p>Select a role and paste your resume to see the magic happen.</p>
+                </div>
+
+                <div class="analysis-content hidden">
+                    <div class="score-container">
+                        <svg class="progress-ring" width="120" height="120">
+                            <circle class="progress-ring__circle-bg" stroke="rgba(255,255,255,0.1)" stroke-width="8"
+                                fill="transparent" r="52" cx="60" cy="60" />
+                            <circle class="progress-ring__circle" stroke="#4f46e5" stroke-width="8" fill="transparent"
+                                r="52" cx="60" cy="60" />
+                        </svg>
+                        <div class="score-text">
+                            <span id="score-value">0</span>%
+                        </div>
+                    </div>
+
+                    <div class="feedback-container">
+                        <div class="feedback-group">
+                            <h4>✅ Matched Keywords</h4>
+                            <div id="matched-keywords" class="tags-container"></div>
+                        </div>
+                        <div class="feedback-group">
+                            <h4>⚠️ Missing Keywords</h4>
+                            <div id="missing-keywords" class="tags-container error"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="/static/script.js"></script>
+</body>
+
+</html>

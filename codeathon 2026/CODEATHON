@@ -1,0 +1,90 @@
+
+import re
+from collections import Counter
+
+# Predefined job roles with associated keywords
+JOB_ROLES = {
+    "Software Engineer": [
+        "python", "java", "javascript", "c++", "programming", "algorithms", "data structures",
+        "software development", "debugging", "version control", "git", "agile", "scrum",
+        "api", "database", "sql", "nosql", "cloud", "aws", "azure", "docker", "kubernetes"
+    ],
+    "Data Scientist": [
+        "python", "r", "machine learning", "data analysis", "statistics", "pandas", "numpy",
+        "tensorflow", "scikit-learn", "sql", "big data", "hadoop", "spark", "visualization",
+        "tableau", "power bi", "regression", "classification", "clustering", "deep learning"
+    ],
+    "Product Manager": [
+        "product strategy", "roadmap", "user experience", "ux/ui", "agile", "scrum", "kanban",
+        "stakeholder management", "market research", "analytics", "kpi", "metrics", "a/b testing",
+        "prototyping", "wireframing", "jira", "confluence", "customer feedback", "prioritization"
+    ],
+    "Marketing Specialist": [
+        "digital marketing", "seo", "sem", "social media", "content creation", "google analytics",
+        "campaign management", "email marketing", "brand awareness", "lead generation", "crm",
+        "hubspot", "salesforce", "copywriting", "advertising", "market segmentation", "roi"
+    ]
+}
+
+def preprocess_text(text):
+    """Preprocess the resume text: lowercase, remove punctuation, split into words."""
+    text = text.lower()
+    text = re.sub(r'[^\w\s]', '', text)  # Remove punctuation
+    words = text.split()
+    return words
+
+def evaluate_resume(resume_text, job_role):
+    """Evaluate the resume against the selected job role."""
+    if job_role not in JOB_ROLES:
+        return "Invalid job role selected."
+    
+    keywords = JOB_ROLES[job_role]
+    resume_words = preprocess_text(resume_text)
+    resume_word_count = Counter(resume_words)
+    
+    matched_keywords = []
+    missing_keywords = []
+    
+    for keyword in keywords:
+        if keyword in resume_word_count:
+            matched_keywords.append(keyword)
+        else:
+            missing_keywords.append(keyword)
+    
+    # Calculate relevance score: percentage of keywords found
+    total_keywords = len(keywords)
+    matched_count = len(matched_keywords)
+    score = (matched_count / total_keywords) * 100 if total_keywords > 0 else 0
+    
+    return {
+        "relevance_score": round(score, 2),
+        "matched_keywords": matched_keywords,
+        "missing_keywords": missing_keywords
+    }
+
+# Example usage (for testing)
+if __name__ == "__main__":
+    # Sample resume text (replace with actual input)
+    sample_resume = """
+    I am a software engineer with experience in Python, Java, and JavaScript. I have worked on algorithms, data structures, and software development. I am proficient in Git, Agile, and Scrum methodologies. I have experience with APIs, SQL databases, and cloud services like AWS.
+    """
+    
+    # Select job role (replace with user input)
+    selected_role = "Software Engineer"
+    
+    result = evaluate_resume(sample_resume, selected_role)
+    
+    print(f"Relevance Score: {result['relevance_score']}%")
+    print(f"Matched Keywords: {', '.join(result['matched_keywords'])}")
+    print(f"Missing Keywords: {', '.join(result['missing_keywords'])}")3
+
+
+
+
+
+
+
+
+
+
+
